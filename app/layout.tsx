@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import { Inter, Raleway } from "next/font/google";
+import "./globals.css";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700"],
+});
+
+const raleway = Raleway({
+  variable: "--font-raleway",
+  subsets: ["latin"],
+  weight: ["100", "200", "300", "400"],
+});
+
+export const metadata: Metadata = {
+  title: "ACOSTA | On the Shore",
+  description: "ACOSTA - On the Shore",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body
+        className={`${inter.variable} ${raleway.variable} antialiased`}
+      >
+        {children}
+      </body>
+    </html>
+  );
+}
